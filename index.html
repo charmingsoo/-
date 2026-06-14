@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#5B8266">
+<title>출퇴근 다이어트</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root {
+    --bg: #FAF6EE;
+    --card: #FFFFFF;
+    --ink: #2D2A26;
+    --ink-soft: #8A847A;
+    --green: #5B8266;
+    --green-light: #E3EBE3;
+    --green-deep: #3F5E48;
+    --coral: #E8836B;
+    --coral-light: #FBE5DD;
+    --border: rgba(45,42,38,0.08);
+    --shadow: 0 2px 12px rgba(45,42,38,0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 0 32px;
+  }
+
+  /* Header */
+  .header {
+    padding: 24px 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header h1 {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.3px;
+  }
+
+  .header .sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .clock-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Setup screen */
+  .setup {
+    padding: 8px 20px 20px;
+  }
+
+  .setup-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .setup-card h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 4px;
+  }
+
+  .setup-card p.desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+    line-height: 1.6;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .field input:focus {
+    outline: none;
+    border-color: var(--green);
+  }
+
+  .gender-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .gender-btn {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .gender-btn.active {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green-deep);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    background: var(--green);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* Main screen */
+  .main { display: none; padding: 0 20px; }
+  .main.visible { display: block; }
+
+  .char-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .char-card svg { width: 130px; height: 182px; }
+
+  .weight-now {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 8px 0 0;
+    letter-spacing: -0.5px;
+  }
+
+  .weight-label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .lost-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--coral-light);
+    color: var(--coral);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* Timecard streak */
+  .timecard {
+    background: var(--green-deep);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+
+  .timecard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .timecard-top .label {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .timecard-top .streak-num {
+    font-size: 26px;
+    font-weight: 800;
+  }
+
+  .stamp-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  .stamp {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    position: relative;
+  }
+
+  .stamp.done {
+    background: var(--coral);
+    color: #fff;
+  }
+
+  .stamp .day-num { position: absolute; }
+  .stamp.done .day-num { display: none; }
+  .stamp .check { display: none; font-size: 14px; }
+  .stamp.done .check { display: block; }
+
+  /* Missions */
+  .section-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 10px 4px;
+  }
+
+  .mission-list {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 6px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .mission-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .mission-item:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mission-item.checked {
+    background: var(--green-light);
+  }
+
+  .check-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .mission-item.checked .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .check-box svg { width: 14px; height: 14px; opacity: 0; transition: opacity 0.1s; }
+  .mission-item.checked .check-box svg { opacity: 1; }
+
+  .mission-text { flex: 1; }
+
+  .mission-text .title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .mission-text .points {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin: 2px 0 0;
+  }
+
+  .mission-item.checked .mission-text .title {
+    color: var(--green-deep);
+  }
+
+  /* Complete button */
+  .btn-complete {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn-complete:active { transform: scale(0.98); }
+
+  .btn-complete:disabled {
+    background: var(--border);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+  }
+
+  .done-today {
+    text-align: center;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--green-light);
+    color: var(--green-deep);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .reset-link {
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .reset-link button {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <div>
+      <h1>출퇴근 다이어트</h1>
+      <div class="sub">매일 미션으로 캐릭터를 가볍게</div>
+    </div>
+    <div class="clock-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Setup screen -->
+  <div class="setup" id="setupScreen">
+    <div class="setup-card">
+      <h2>캐릭터 만들기</h2>
+      <p class="desc">키와 몸무게를 입력하면 나만의 캐릭터가 생겨. 매일 미션을 완료하면 캐릭터가 점점 가벼워져!</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label>키 (cm)</label>
+          <input type="number" id="inputHeight" value="160" min="120" max="210">
+        </div>
+        <div class="field">
+          <label>몸무게 (kg)</label>
+          <input type="number" id="inputWeight" value="75" min="30" max="200">
+        </div>
+      </div>
+
+      <div class="gender-row">
+        <button class="gender-btn active" id="btnFemale" type="button">여자</button>
+        <button class="gender-btn" id="btnMale" type="button">남자</button>
+      </div>
+
+      <button class="btn-primary" id="btnCreate" type="button">시작하기</button>
+    </div>
+  </div>
+
+  <!-- Main screen -->
+  <div class="main" id="mainScreen">
+
+    <div class="char-card">
+      <svg id="charSvg" viewBox="0 0 200 280" role="img" aria-label="다이어트 캐릭터">
+        <ellipse cx="100" cy="268" rx="40" ry="8" fill="#000" opacity="0.06"/>
+        <ellipse id="legL" cx="86" cy="220" rx="16" ry="48" fill="#FAEEDA"/>
+        <ellipse id="legR" cx="114" cy="220" rx="16" ry="48" fill="#FAEEDA"/>
+        <ellipse id="shoeL" cx="86" cy="266" rx="16" ry="8" fill="#8A847A"/>
+        <ellipse id="shoeR" cx="114" cy="266" rx="16" ry="8" fill="#8A847A"/>
+        <ellipse id="armL" cx="58" cy="150" rx="13" ry="50" fill="#3F5E48"/>
+        <ellipse id="armR" cx="142" cy="150" rx="13" ry="50" fill="#3F5E48"/>
+        <ellipse id="body" cx="100" cy="150" rx="46" ry="62" fill="#5B8266"/>
+        <ellipse id="handL" cx="58" cy="198" rx="9" ry="9" fill="#F0997B"/>
+        <ellipse id="handR" cx="142" cy="198" rx="9" ry="9" fill="#F0997B"/>
+        <ellipse id="head" cx="100" cy="62" rx="32" ry="32" fill="#F0997B"/>
+        <path id="hair" d="M 68 60 Q 68 28 100 28 Q 132 28 132 60 L 132 50 Q 132 38 100 38 Q 68 38 68 50 Z" fill="#4A1B0C"/>
+        <path id="hairL" d="M 68 55 Q 64 75 70 92 L 78 88 Q 72 70 75 55 Z" fill="#4A1B0C"/>
+        <path id="hairR" d="M 132 55 Q 136 75 130 92 L 122 88 Q 128 70 125 55 Z" fill="#4A1B0C"/>
+        <circle cx="90" cy="64" r="2.5" fill="#2D2A26"/>
+        <circle cx="110" cy="64" r="2.5" fill="#2D2A26"/>
+        <path d="M 92 76 Q 100 80 108 76" stroke="#2D2A26" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p class="weight-label">현재 체중</p>
+      <p class="weight-now" id="weightDisplay">75.0 kg</p>
+      <div class="lost-pill" id="lostPill">감량 0.0 kg</div>
+    </div>
+
+    <div class="timecard">
+      <div class="timecard-top">
+        <div>
+          <div class="label">연속 출석</div>
+          <div class="streak-num"><span id="streakNum">0</span>일</div>
+        </div>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8836B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3 1.072-2.143 0-3 1-5 .003 2.001 1.066 3.677 2.5 3.5z"/>
+        </svg>
+      </div>
+      <div class="stamp-row" id="stampRow"></div>
+    </div>
+
+    <p class="section-title">오늘의 미션</p>
+    <div class="mission-list" id="missionList"></div>
+
+    <button class="btn-complete" id="btnComplete">오늘 미션 완료하기</button>
+    <div class="done-today" id="doneToday" style="display:none;">오늘 미션 완료! 내일 또 만나</div>
+
+    <div class="reset-link">
+      <button id="btnReset" type="button">처음부터 다시 시작</button>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'commuteDietState';
+
+const missions = [
+  { id: 'breakfast', title: '아침 식사 사진 인증', sub: '저칼로리 메뉴', points: 0.3 },
+  { id: 'fasting', title: '저녁 6시 이후 금식 성공', sub: '15시간 공복 유지', points: 0.3 },
+  { id: 'workout', title: '맨몸 운동 10분', sub: '팔굽혀펴기 / 스쿼트', points: 0.2 },
+  { id: 'water', title: '물 8잔 마시기', sub: '약 1.6L', points: 0.2 }
+];
+
+let state = null;
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ---- Setup screen ----
+let selectedGender = 'F';
+
+document.getElementById('btnFemale').onclick = () => selectGender('F');
+document.getElementById('btnMale').onclick = () => selectGender('M');
+
+function selectGender(g) {
+  selectedGender = g;
+  document.getElementById('btnFemale').classList.toggle('active', g === 'F');
+  document.getElementById('btnMale').classList.toggle('active', g === 'M');
+}
+
+document.getElementById('btnCreate').onclick = () => {
+  const height = parseFloat(document.getElementById('inputHeight').value) || 160;
+  const weight = parseFloat(document.getElementById('inputWeight').value) || 75;
+
+  state = {
+    height: height,
+    startWeight: weight,
+    currentWeight: weight,
+    gender: selectedGender,
+    streak: 0,
+    lastCompletedDate: null,
+    completedToday: false
+  };
+
+  saveState();
+  renderApp();
+};
+
+document.getElementById('btnReset').onclick = () => {
+  if (confirm('정말 처음부터 다시 시작할까? 모든 기록이 사라져.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    state = null;
+    document.getElementById('setupScreen').style.display = 'block';
+    document.getElementById('mainScreen').classList.remove('visible');
+  }
+};
+
+// ---- Character rendering ----
+function applyGenderColors() {
+  const c = state.gender === 'F'
+    ? { body: '#A14F66', arm: '#7A3950', hair: '#4A1B0C' }
+    : { body: '#5B8266', arm: '#3F5E48', hair: '#2D2A26' };
+
+  document.getElementById('body').setAttribute('fill', c.body);
+  document.getElementById('armL').setAttribute('fill', c.arm);
+  document.getElementById('armR').setAttribute('fill', c.arm);
+  document.getElementById('hair').setAttribute('fill', c.hair);
+  document.getElementById('hairL').setAttribute('fill', c.hair);
+  document.getElementById('hairR').setAttribute('fill', c.hair);
+}
+
+function updateCharacter() {
+  const ratio = Math.max(0.7, Math.min(1.3, state.currentWeight / 70));
+
+  const bodyRx = Math.round(46 * ratio);
+  const armRx = Math.round(13 * Math.min(1.15, ratio));
+  const legRx = Math.round(16 * Math.min(1.2, ratio));
+
+  document.getElementById('body').setAttribute('rx', bodyRx);
+  document.getElementById('armL').setAttribute('rx', armRx);
+  document.getElementById('armR').setAttribute('rx', armRx);
+  document.getElementById('legL').setAttribute('rx', legRx);
+  document.getElementById('legR').setAttribute('rx', legRx);
+
+  const armOffset = bodyRx - 46;
+  document.getElementById('armL').setAttribute('cx', 58 - armOffset);
+  document.getElementById('armR').setAttribute('cx', 142 + armOffset);
+  document.getElementById('handL').setAttribute('cx', 58 - armOffset);
+  document.getElementById('handR').setAttribute('cx', 142 + armOffset);
+
+  const legOffset = Math.round((legRx - 16) / 2);
+  document.getElementById('legL').setAttribute('cx', 86 - legOffset);
+  document.getElementById('legR').setAttribute('cx', 114 + legOffset);
+  document.getElementById('shoeL').setAttribute('cx', 86 - legOffset);
+  document.getElementById('shoeR').setAttribute('cx', 114 + legOffset);
+
+  document.getElementById('weightDisplay').textContent = state.currentWeight.toFixed(1) + ' kg';
+  const lost = Math.round((state.startWeight - state.currentWeight) * 10) / 10;
+  document.getElementById('lostPill').textContent = '감량 ' + lost.toFixed(1) + ' kg';
+}
+
+// ---- Streak / timecard ----
+function renderStreak() {
+  document.getElementById('streakNum').textContent = state.streak;
+
+  const row = document.getElementById('stampRow');
+  row.innerHTML = '';
+
+  const filledInCycle = state.streak % 7 === 0 && state.streak > 0 ? 7 : state.streak % 7;
+
+  for (let i = 1; i <= 7; i++) {
+    const div = document.createElement('div');
+    div.className = 'stamp' + (i <= filledInCycle ? ' done' : '');
+    div.innerHTML = '<span class="day-num">' + i + '</span><span class="check">✓</span>';
+    row.appendChild(div);
+  }
+}
+
+// ---- Missions ----
+function renderMissions() {
+  const list = document.getElementById('missionList');
+  list.innerHTML = '';
+
+  missions.forEach(m => {
+    const item = document.createElement('div');
+    item.className = 'mission-item' + (state.todayChecks && state.todayChecks[m.id] ? ' checked' : '');
+    item.dataset.id = m.id;
+
+    item.innerHTML = `
+      <div class="check-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <div class="mission-text">
+        <p class="title">${m.title}</p>
+        <p class="points">${m.sub}</p>
+      </div>
+    `;
+
+    item.onclick = () => {
+      if (state.completedToday) return;
+      if (!state.todayChecks) state.todayChecks = {};
+      state.todayChecks[m.id] = !state.todayChecks[m.id];
+      item.classList.toggle('checked');
+      saveState();
+      updateCompleteButton();
+    };
+
+    list.appendChild(item);
+  });
+}
+
+function updateCompleteButton() {
+  const btn = document.getElementById('btnComplete');
+  const checkedCount = state.todayChecks ? Object.values(state.todayChecks).filter(Boolean).length : 0;
+  btn.disabled = checkedCount === 0;
+}
+
+// ---- Complete day ----
+document.getElementById('btnComplete').onclick = () => {
+  if (state.completedToday) return;
+
+  const checkedCount = state.todayChecks ? Object.values(state.todayChecks).filter(Boolean).length : 0;
+  if (checkedCount === 0) {
+    showToast('미션을 1개 이상 체크해줘');
+    return;
+  }
+
+  let total = 0;
+  missions.forEach(m => {
+    if (state.todayChecks[m.id]) total += m.points;
+  });
+  total = Math.round(total * 10) / 10;
+
+  state.currentWeight = Math.max(35, Math.round((state.currentWeight - total) * 10) / 10);
+
+  const today = todayStr();
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yStr = yesterday.getFullYear() + '-' + String(yesterday.getMonth()+1).padStart(2,'0') + '-' + String(yesterday.getDate()).padStart(2,'0');
+
+  if (state.lastCompletedDate === yStr || state.lastCompletedDate === null) {
+    state.streak += 1;
+  } else if (state.lastCompletedDate !== today) {
+    state.streak = 1;
+  }
+
+  state.lastCompletedDate = today;
+  state.completedToday = true;
+
+  saveState();
+  updateCharacter();
+  renderStreak();
+
+  document.getElementById('btnComplete').style.display = 'none';
+  document.getElementById('doneToday').style.display = 'block';
+
+  showToast(checkedCount + '개 미션 완료! ' + total.toFixed(1) + 'kg 감량 적용');
+};
+
+// ---- Render app ----
+function renderApp() {
+  document.getElementById('setupScreen').style.display = 'none';
+  document.getElementById('mainScreen').classList.add('visible');
+
+  applyGenderColors();
+  updateCharacter();
+  renderStreak();
+  renderMissions();
+  updateCompleteButton();
+
+  const today = todayStr();
+  if (state.lastCompletedDate !== today) {
+    state.completedToday = false;
+    state.todayChecks = {};
+  }
+
+  if (state.completedToday) {
+    document.getElementById('btnComplete').style.display = 'none';
+    document.getElementById('doneToday').style.display = 'block';
+  } else {
+    document.getElementById('btnComplete').style.display = 'block';
+    document.getElementById('doneToday').style.display = 'none';
+  }
+
+  renderMissions();
+  updateCompleteButton();
+}
+
+// ---- Init ----
+(function init() {
+  state = loadState();
+  if (state) {
+    renderApp();
+  }
+})();
+</script>
+
+</body>
+</html>

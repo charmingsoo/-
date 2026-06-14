@@ -1,0 +1,10 @@
+{
+  "name": "출퇴근 다이어트",
+  "short_name": "출퇴근다이어트",
+  "description": "매일 미션을 완료하면 캐릭터가 가벼워지는 다이어트 챌린지",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#5B8266",
+  "orientation": "portrait"
+}
