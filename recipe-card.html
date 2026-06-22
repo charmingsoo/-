@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>양배추 참치 현미덮밥 레시피</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #f7f3ec;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 480px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .card-header {
+    background: #4a7c5e;
+    padding: 24px 24px 20px;
+    color: #fff;
+  }
+
+  .card-header h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .card-header p {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  .servings-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border-bottom: 1px solid #f0ece4;
+    background: #fafaf7;
+  }
+
+  .servings-row span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #5a5550;
+  }
+
+  .servings-control {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1.5px solid #d8d3cb;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .servings-control button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: #f5f1e8;
+    font-size: 18px;
+    font-weight: 700;
+    color: #4a7c5e;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .servings-control button:hover { background: #e8f0e9; }
+
+  .servings-control .num {
+    width: 38px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #2d2a26;
+    background: #fff;
+    border: none;
+    border-left: 1px solid #d8d3cb;
+    border-right: 1px solid #d8d3cb;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .section {
+    padding: 18px 24px;
+    border-bottom: 1px solid #f0ece4;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #4a7c5e;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+  }
+
+  .ingredient-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #f0ece4;
+  }
+
+  .ingredient-row:last-child { border-bottom: none; }
+
+  .ingredient-name {
+    font-size: 14px;
+    color: #2d2a26;
+    font-weight: 500;
+  }
+
+  .ingredient-amount {
+    font-size: 14px;
+    font-weight: 800;
+    color: #4a7c5e;
+    white-space: nowrap;
+  }
+
+  .steps-list { list-style: none; }
+
+  .step-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f5f1e8;
+  }
+
+  .step-item:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #4a7c5e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-text { font-size: 14px; color: #3a3630; line-height: 1.6; flex: 1; }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #2d2a26;
+    margin-bottom: 3px;
+  }
+
+  .timer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1.5px solid #4a7c5e;
+    background: #fff;
+    color: #4a7c5e;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .timer-btn:hover { background: #e8f0e9; }
+  .timer-btn.running { background: #4a7c5e; color: #fff; }
+
+  .notes-box {
+    padding: 16px 24px;
+    background: #f7f3ec;
+  }
+
+  .notes-box p {
+    font-size: 13px;
+    color: #5a5550;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <h2>양배추 참치 현미덮밥</h2>
+    <p>직장인이 실제로 3개월 동안 도시락으로 싸먹은 다이어트 대표 메뉴. 만드는 시간 10분!</p>
+  </div>
+
+  <div class="servings-row">
+    <span>인분</span>
+    <div class="servings-control">
+      <button onclick="changeServings(-1)">−</button>
+      <div class="num" id="servingsNum">1</div>
+      <button onclick="changeServings(1)">+</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">재료</div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">현미밥</span>
+      <span class="ingredient-amount" data-base="100" data-unit="g" id="i1">100g</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">양배추</span>
+      <span class="ingredient-amount" data-base="150" data-unit="g" id="i2">150g</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">기름 뺀 참치캔</span>
+      <span class="ingredient-amount" data-base="1" data-unit="캔" id="i3">1캔</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">참치액</span>
+      <span class="ingredient-amount" data-base="1" data-unit="스푼" id="i4">1스푼</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">저당 굴소스</span>
+      <span class="ingredient-amount" data-base="1" data-unit="스푼" id="i5">1스푼</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">식용유 또는 올리브유</span>
+      <span class="ingredient-amount" data-base="2" data-unit="스푼" id="i6">2스푼</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">만드는 법</div>
+    <ul class="steps-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <div class="step-title">양배추 채 썰기</div>
+          양배추를 최대한 가늘게 채 썰어. 너무 두꺼우면 익는 데 시간이 오래 걸리니까 최대한 얇게 써는 게 포인트.
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <div class="step-title">양배추 볶기</div>
+          달군 팬에 식용유 또는 올리브유를 두르고 채 썬 양배추를 중불에서 볶아. 양배추가 반투명해질 때까지 볶아줘.
+          <br>
+          <button class="timer-btn" onclick="startTimer(this, 180)" data-seconds="180" data-label="양배추 볶기">⏱ 3분 타이머</button>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <div class="step-title">참치 넣고 양념하기</div>
+          기름 뺀 참치캔을 팬에 넣고, 참치액과 저당 굴소스를 넣어서 함께 섞으며 1~2분 더 볶아. 간은 참치액으로 조절해.
+          <br>
+          <button class="timer-btn" onclick="startTimer(this, 90)" data-seconds="90" data-label="참치 볶기">⏱ 1분 30초 타이머</button>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <div class="step-title">현미밥 위에 올리기</div>
+          도시락 통이나 그릇에 현미밥을 먼저 담고, 그 위에 볶은 양배추 참치를 수북하게 올리면 완성!
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="notes-box">
+    <p>💡 <strong>직장인 꿀팁:</strong> 양배추는 일주일치를 미리 채 썰어 냉장 보관하면 아침마다 5분 안에 완성 가능. 참치캔은 반드시 기름 뺀 제품으로, 굴소스는 저당 제품으로 골라야 포인트가 살아.<br><br>
+    📸 <strong>블로그 사진 포인트:</strong> 도시락 통째로 찍으면 "진짜 직장인 밥" 느낌이 나서 공감 폭발!</p>
+  </div>
+</div>
+
+<script>
+let servings = 1;
+
+function changeServings(delta) {
+  servings = Math.max(1, Math.min(10, servings + delta));
+  document.getElementById('servingsNum').textContent = servings;
+
+  document.querySelectorAll('[data-base]').forEach(el => {
+    const base = parseFloat(el.dataset.base);
+    const unit = el.dataset.unit;
+    const val = base * servings;
+    el.textContent = (val % 1 === 0 ? val : val.toFixed(1)) + unit;
+  });
+}
+
+const timers = {};
+
+function startTimer(btn, totalSeconds) {
+  const key = totalSeconds + btn.dataset.label;
+
+  if (timers[key]) {
+    clearInterval(timers[key].interval);
+    delete timers[key];
+    btn.classList.remove('running');
+    btn.textContent = '⏱ ' + formatTime(totalSeconds) + ' 타이머';
+    return;
+  }
+
+  btn.classList.add('running');
+  let remaining = totalSeconds;
+
+  timers[key] = {
+    interval: setInterval(() => {
+      remaining--;
+      btn.textContent = '⏸ ' + formatTime(remaining) + ' 남음';
+      if (remaining <= 0) {
+        clearInterval(timers[key].interval);
+        delete timers[key];
+        btn.classList.remove('running');
+        btn.textContent = '✅ 완료!';
+        setTimeout(() => {
+          btn.textContent = '⏱ ' + formatTime(totalSeconds) + ' 타이머';
+        }, 3000);
+      }
+    }, 1000)
+  };
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  if (m > 0) return m + '분 ' + (sec > 0 ? sec + '초' : '');
+  return sec + '초';
+}
+</script>
+
+</body>
+</html>
