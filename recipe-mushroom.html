@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>설원버섯 에어프라이어 구이 + 검은콩 귀리 두유</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #f7f3ec; display: flex; justify-content: center; padding: 20px;
+  }
+  .card { background: #fff; border-radius: 20px; max-width: 480px; width: 100%; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .card-header { background: #4a7c5e; padding: 24px 24px 20px; color: #fff; }
+  .card-header h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.3px; }
+  .card-header p { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+  .servings-row { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid #f0ece4; background: #fafaf7; }
+  .servings-row span { font-size: 13px; font-weight: 700; color: #5a5550; }
+  .servings-control { display: flex; align-items: center; border: 1.5px solid #d8d3cb; border-radius: 10px; overflow: hidden; }
+  .servings-control button { width: 34px; height: 34px; border: none; background: #f5f1e8; font-size: 18px; font-weight: 700; color: #4a7c5e; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+  .servings-control button:hover { background: #e8f0e9; }
+  .servings-control .num { width: 38px; text-align: center; font-size: 15px; font-weight: 800; color: #2d2a26; background: #fff; border-left: 1px solid #d8d3cb; border-right: 1px solid #d8d3cb; height: 34px; display: flex; align-items: center; justify-content: center; }
+  .section { padding: 18px 24px; border-bottom: 1px solid #f0ece4; }
+  .section-title { font-size: 12px; font-weight: 800; color: #4a7c5e; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+  .ingredient-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #f0ece4; }
+  .ingredient-row:last-child { border-bottom: none; }
+  .ingredient-name { font-size: 14px; color: #2d2a26; font-weight: 500; }
+  .ingredient-amount { font-size: 14px; font-weight: 800; color: #4a7c5e; white-space: nowrap; }
+  .steps-list { list-style: none; }
+  .step-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f5f1e8; }
+  .step-item:last-child { border-bottom: none; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: #4a7c5e; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-text { font-size: 14px; color: #3a3630; line-height: 1.6; flex: 1; }
+  .step-title { font-size: 13px; font-weight: 800; color: #2d2a26; margin-bottom: 3px; }
+  .timer-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 5px 12px; border-radius: 100px; border: 1.5px solid #4a7c5e; background: #fff; color: #4a7c5e; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+  .timer-btn:hover { background: #e8f0e9; }
+  .timer-btn.running { background: #4a7c5e; color: #fff; }
+  .notes-box { padding: 16px 24px; background: #f7f3ec; }
+  .notes-box p { font-size: 13px; color: #5a5550; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <h2>설원버섯 에어프라이어 구이 + 검은콩 귀리 두유</h2>
+    <p>회식 다음날, 폭식 다음날 먹는 최강 리셋 식단. 에어프라이어 7분이면 끝!</p>
+  </div>
+  <div class="servings-row">
+    <span>인분</span>
+    <div class="servings-control">
+      <button onclick="changeServings(-1)">−</button>
+      <div class="num" id="servingsNum">1</div>
+      <button onclick="changeServings(1)">+</button>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">재료</div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">설원버섯</span>
+      <span class="ingredient-amount" data-base="1" data-unit="개" id="i1">1개</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">검은콩 귀리 무가당 두유</span>
+      <span class="ingredient-amount" data-base="180" data-unit="ml" id="i2">180ml</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">소금</span>
+      <span class="ingredient-amount" data-base="1" data-unit="t" id="i3">1t</span>
+    </div>
+    <div class="ingredient-row">
+      <span class="ingredient-name">후추</span>
+      <span class="ingredient-amount" data-base="1" data-unit="t" id="i4">1t</span>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">만드는 법</div>
+    <ul class="steps-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <div class="step-title">버섯 손질하기</div>
+          설원버섯을 키친타월로 살살 닦아서 먼지를 제거해. 물로 씻으면 수분이 생겨서 에어프라이어에서 바삭하게 안 구워지니까 반드시 키친타월로만 닦아.
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <div class="step-title">소금 & 후추 뿌리기</div>
+          버섯 앞뒤로 소금 1t, 후추 1t를 골고루 뿌려. 간단하지만 이게 전부야!
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <div class="step-title">에어프라이어 180도 7분</div>
+          에어프라이어를 180도로 예열한 다음 버섯을 넣고 7분 돌려. 중간에 한 번 뒤집어주면 더 골고루 익어.
+          <br><button class="timer-btn" onclick="startTimer(this, 420)">⏱ 7분 타이머</button>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <div class="step-title">두유 곁들이기</div>
+          구운 버섯을 유산지나 접시에 올리고 검은콩 귀리 두유를 차갑게 곁들이면 완성. 두유는 차갑게 마시면 더 맛있어!
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="notes-box">
+    <p>💡 <strong>리셋 포인트:</strong> 전날 회식이나 폭식 다음날 저녁으로 딱! 버섯은 칼로리가 낮으면서 포만감이 높고, 무가당 두유는 단백질 보충까지 돼.<br><br>
+    🌡️ <strong>에어프라이어 팁:</strong> 기종마다 온도 차이가 있으니 6분부터 확인해봐. 겉이 노릇하게 색이 나면 완성!<br><br>
+    🛒 <strong>버섯 구매처:</strong> 이마트 트레이더스에서 판매하는 설원버섯 사용. 크기가 커서 1개만 구워도 든든해.</p>
+  </div>
+</div>
+<script>
+let servings = 1;
+function changeServings(delta) {
+  servings = Math.max(1, Math.min(10, servings + delta));
+  document.getElementById('servingsNum').textContent = servings;
+  document.querySelectorAll('[data-base]').forEach(el => {
+    const base = parseFloat(el.dataset.base);
+    const unit = el.dataset.unit;
+    const val = base * servings;
+    el.textContent = (val % 1 === 0 ? val : val.toFixed(1)) + unit;
+  });
+}
+const timers = {};
+function startTimer(btn, totalSeconds) {
+  const key = btn.textContent + totalSeconds;
+  if (timers[key]) {
+    clearInterval(timers[key]); delete timers[key];
+    btn.classList.remove('running');
+    btn.textContent = '⏱ ' + formatTime(totalSeconds) + ' 타이머';
+    return;
+  }
+  btn.classList.add('running');
+  let remaining = totalSeconds;
+  timers[key] = setInterval(() => {
+    remaining--;
+    btn.textContent = '⏸ ' + formatTime(remaining) + ' 남음';
+    if (remaining <= 0) {
+      clearInterval(timers[key]); delete timers[key];
+      btn.classList.remove('running');
+      btn.textContent = '✅ 완료!';
+      setTimeout(() => { btn.textContent = '⏱ ' + formatTime(totalSeconds) + ' 타이머'; }, 3000);
+    }
+  }, 1000);
+}
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  if (m > 0) return m + '분' + (sec > 0 ? ' ' + sec + '초' : '');
+  return sec + '초';
+}
+</script>
+</body>
+</html>
